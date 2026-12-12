@@ -14,9 +14,10 @@
   @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_400Regular.ttf); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_600SemiBold.ttf); font-weight: 600; font-display: swap; }
   @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_700Bold.ttf); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_800ExtraBold.ttf); font-weight: 800; font-display: swap; }
   :root {
     --bg: #0B0B0C; --surface: #16161A; --line: #2A2A2E; --text: #FFFFFF;
-    --muted: #9B9A96; --subtle: #76756F; --accent: #FF7556;
+    --muted: #A9A8A3; --subtle: #84837D; --accent: #FF7556;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: var(--bg); color: var(--text); }
@@ -26,61 +27,79 @@
     display: flex; justify-content: center;
   }
   main { width: 100%; max-width: 480px; display: flex; flex-direction: column; min-height: 100dvh; }
-  .cover { position: relative; height: 330px; overflow: hidden; background: #000; }
-  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cover .nomap {
+  .brand {
+    position: absolute; top: max(18px, env(safe-area-inset-top)); left: 20px; width: 96px; height: 25px; z-index: 2;
+    background: #fff; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 999px;
+    background: #fff; color: #0B0B0C; font-size: 18px; font-weight: 700; text-decoration: none;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.98); opacity: .85; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* First screen: the trip itself */
+  #invite { position: relative; }
+  .trip { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 28px; }
+  .photo { position: relative; height: min(470px, 56dvh); overflow: hidden; background: #000; flex: none; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .nomap {
     position: absolute; inset: 0;
     background:
-      radial-gradient(circle at 50% 42%, rgba(255,117,86,.28) 0 14px, transparent 15px),
-      radial-gradient(circle at 50% 42%, #FF7556 0 7px, transparent 8px),
+      radial-gradient(circle at 50% 40%, rgba(255,117,86,.28) 0 14px, transparent 15px),
+      radial-gradient(circle at 50% 40%, #FF7556 0 7px, transparent 8px),
       radial-gradient(ellipse at 30% 20%, #26262B 0, transparent 60%),
       radial-gradient(ellipse at 80% 60%, #1E1E22 0, transparent 55%),
       repeating-linear-gradient(115deg, transparent 0 46px, rgba(255,255,255,.035) 46px 47px),
       repeating-linear-gradient(25deg, transparent 0 64px, rgba(255,255,255,.03) 64px 65px),
       #111114;
   }
-  .scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,12,.15) 0%, rgba(11,11,12,0) 35%, rgba(11,11,12,.75) 78%, var(--bg) 100%); }
-  .brand {
-    position: absolute; top: max(18px, env(safe-area-inset-top)); left: 20px; width: 92px; height: 24px;
-    background: #fff; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat;
-  }
-  .head { position: absolute; left: 20px; right: 20px; bottom: 20px; }
-  .pill {
-    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em;
-    padding: 6px 11px; border-radius: 999px; background: rgba(11,11,12,.7); color: #fff;
-  }
-  h1 { font-size: 34px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin-top: 10px; overflow-wrap: anywhere; }
-  .sub { color: rgba(255,255,255,.8); font-size: 16px; margin-top: 8px; }
-  .body { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    padding: 16px; display: flex; align-items: center; gap: 12px;
-  }
-  .card .txt { flex: 1; min-width: 0; }
-  .card b { display: block; font-size: 17px; font-weight: 600; }
-  .card span { display: block; color: var(--muted); font-size: 15px; margin-top: 3px; }
-  .avs { display: flex; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,12,.35) 0, rgba(11,11,12,0) 30%, rgba(11,11,12,0) 55%, var(--bg) 100%); }
+  .text { padding: 0 20px; margin-top: -86px; position: relative; z-index: 1; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 6px 11px; border-radius: 999px; background: var(--accent); color: #0B0B0C; }
+  h1 { font-size: 44px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; margin-top: 12px; overflow-wrap: anywhere; }
+  .fact { font-size: 17px; font-weight: 600; margin-top: 10px; }
+  .who { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 15px; line-height: 1.35; }
+  .who b { color: #fff; font-weight: 600; }
+  .avs { display: flex; flex: none; }
   .av {
-    width: 32px; height: 32px; border-radius: 50%; background: var(--line); color: var(--muted);
-    display: grid; place-items: center; font-size: 13px; font-weight: 600;
-    border: 2px solid var(--surface); margin-left: -8px;
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    border: 2px solid var(--bg); margin-left: -9px; color: #0B0B0C;
   }
   .av:first-child { margin-left: 0; }
-  .btn {
-    display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 999px;
-    background: #fff; color: #0B0B0C; font-size: 18px; font-weight: 600; text-decoration: none;
-  }
-  .label { color: var(--muted); font-size: 14px; text-align: center; }
-  .code { display: flex; gap: 8px; justify-content: center; }
+  .av.more { background: var(--line); color: #fff; }
+  .trip .btn { margin: 24px 20px 0; }
+  .alt { margin: 18px 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .alt span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .code { display: flex; gap: 5px; flex: none; }
   .code div {
-    width: 44px; height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
-    display: grid; place-items: center; font-size: 22px; font-weight: 700;
+    width: 30px; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    display: grid; place-items: center; font-size: 16px; font-weight: 700;
   }
-  .note { color: var(--subtle); font-size: 14px; line-height: 1.45; text-align: center; margin-top: auto; padding-top: 8px; }
-  .state { padding: 120px 28px 40px; text-align: center; }
-  .state h1 { font-size: 26px; }
+
+  /* Second screen: the real app */
+  .app { padding: 56px 20px 26px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+  h2 { font-size: 30px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-top: 8px; }
+  .lede { color: var(--muted); font-size: 16px; line-height: 1.45; margin-top: 10px; }
+  .phones { position: relative; height: 470px; margin-top: 28px; }
+  .phone {
+    position: absolute; width: 196px; aspect-ratio: 1206 / 2622; border-radius: 30px; border: 5px solid var(--line);
+    overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  }
+  .phone img { width: 100%; display: block; }
+  .p1 { left: 0; top: 30px; }
+  .p2 { right: 0; top: 0; }
+  .foot { margin-top: 40px; color: var(--subtle); font-size: 12px; line-height: 1.4; border-top: 1px solid var(--line); padding-top: 12px; }
+
+  /* Loading, invalid and profile links */
+  .state { position: relative; padding: 120px 28px 40px; text-align: center; }
+  .state h1 { font-size: 30px; }
   .state p { color: var(--muted); font-size: 16px; line-height: 1.45; margin-top: 10px; }
   .state .brand { position: static; margin: 0 auto 36px; width: 120px; height: 31px; }
+  .note { color: var(--subtle); font-size: 13px; line-height: 1.45; margin-top: 28px; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -94,27 +113,42 @@
     <p>It may have expired or been replaced by a new one. Ask your friend to send you a new invite.</p>
   </section>
 
+  <section id="profile" class="state" hidden>
+    <div class="brand"></div>
+    <h1 id="who"></h1>
+    <p>Open this link on your iPhone with ourtrip installed to see their profile and add them as a friend.</p>
+    <a id="openProfile" class="btn" href="#" style="margin-top:28px">Open in ourtrip</a>
+    <p class="note">ourtrip is in private testing for now. Plan together. Experience together. Remember together.</p>
+  </section>
+
   <section id="invite" hidden>
-    <div class="cover">
-      <img id="coverImg" alt="" hidden>
-      <div id="coverMap" class="nomap"></div>
-      <div class="scrim"></div>
+    <div class="trip">
+      <div class="photo">
+        <img id="coverImg" alt="" hidden>
+        <div id="coverMap" class="nomap"></div>
+      </div>
       <div class="brand"></div>
-      <div class="head">
+      <div class="text">
         <span class="pill">YOU'RE INVITED</span>
         <h1 id="name"></h1>
-        <p id="sub" class="sub"></p>
+        <p id="fact" class="fact"></p>
+        <div class="who">
+          <div id="avs" class="avs"></div>
+          <p><b id="inviter"></b> <span id="going"></span></p>
+        </div>
       </div>
+      <a id="open" class="btn" href="#">Join the trip</a>
+      <div class="alt"><span>Or join with this code in the app</span><div id="code" class="code"></div></div>
     </div>
-    <div class="body">
-      <div class="card">
-        <div class="txt"><b id="headline"></b><span id="going"></span></div>
-        <div id="avs" class="avs"></div>
+    <div class="app">
+      <p class="eyebrow">WHAT YOU'LL DO TOGETHER</p>
+      <h2>Pick places, plan the days, share one album</h2>
+      <p class="lede">Everyone adds the places they want to see. ourtrip plans each day around where you stay.</p>
+      <div class="phones">
+        <div class="phone p1"><img src="app-picked.jpg" alt="Places picked for a trip in ourtrip" loading="lazy"></div>
+        <div class="phone p2"><img src="app-trip.jpg" alt="A trip page in ourtrip with the shared album" loading="lazy"></div>
       </div>
-      <a id="open" class="btn" href="#">Open in ourtrip</a>
-      <p class="label">Or enter this code in the app (+ › Join with a code)</p>
-      <div id="code" class="code"></div>
-      <p class="note">ourtrip is in private testing for now. Plan together. Experience together. Remember together.</p>
+      <p class="foot">ourtrip is in private testing for now. Plan together. Experience together. Remember together.</p>
     </div>
   </section>
 </main>
@@ -125,7 +159,7 @@
   var KEY = "sb_publishable_ZcRW7Ua78Iths4Sna3CNcA_ZN3arOtx"; // public key, the same one inside the app
 
   function show(id) {
-    ["loading", "invalid", "invite"].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+    ["loading", "invalid", "invite", "profile"].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
   }
   function text(id, value) { document.getElementById(id).textContent = value; }
 
@@ -143,12 +177,24 @@
     var f = new Intl.DateTimeFormat("en-US", opts);
     return f.formatRange ? f.formatRange(a, b) : f.format(a) + " – " + f.format(b);
   }
-  function listNames(names, total) {
-    if (!names.length) return "";
-    var more = Math.max(0, total - names.length);
-    if (more > 0) return names.join(", ") + " +" + more + " are going";
-    if (names.length === 1) return names[0] + " is going";
-    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + " are going";
+  // "Ana, Rui and 1 more are going." / "Ana is going." / "" when nobody else yet.
+  function goingLine(names, more) {
+    var parts = names.slice();
+    if (more > 0) parts.push(more + " more");
+    if (!parts.length) return "";
+    if (parts.length === 1) return parts[0] + (names.length || more === 1 ? " is" : " are") + " going.";
+    return parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] + " are going.";
+  }
+
+  // A profile link: "?u=ana". Nothing is looked up; the app does the rest.
+  var user = (new URLSearchParams(location.search).get("u") || "").toLowerCase();
+  if (user) {
+    if (!/^[a-z0-9._]{3,30}$/.test(user)) { show("invalid"); return; }
+    text("who", "Add @" + user + " on ourtrip");
+    document.getElementById("openProfile").href = "ourtrip://u/" + encodeURIComponent(user);
+    document.title = "@" + user + " on ourtrip";
+    show("profile");
+    return;
   }
 
   var token = new URLSearchParams(location.search).get("t") || "";
@@ -166,20 +212,27 @@
       text("name", inv.name);
       var place = [inv.destination_name, inv.destination_detail].filter(Boolean).join(", ");
       var dates = dateRange(inv.start_date, inv.end_date);
-      text("sub", [place, dates].filter(Boolean).join(" · "));
-      text("headline", inv.inviter_name ? inv.inviter_name + " invited you" : "You're invited");
-      var names = (inv.first_names || []).filter(Boolean).slice(0, 3);
-      text("going", listNames(names, inv.member_count || names.length));
+      text("fact", [place, dates].filter(Boolean).join(" · "));
+
+      var inviter = (inv.inviter_name || "").trim();
+      var names = (inv.first_names || []).filter(Boolean);
+      var others = names.filter(function (n) { return n !== inviter; }).slice(0, 2);
+      var total = inv.member_count || names.length;
+      var more = Math.max(0, total - others.length - (inviter ? 1 : 0));
+      text("inviter", inviter ? inviter + " invited you." : "You're invited.");
+      text("going", goingLine(others, more));
 
       var avs = document.getElementById("avs");
-      names.forEach(function (n) {
+      var colours = ["#FF7556", "#F2C14E", "#7FC8A9", "#8DB8F2"];
+      (inviter ? [inviter] : []).concat(others).forEach(function (n, i) {
         var d = document.createElement("div");
-        d.className = "av"; d.textContent = n.charAt(0).toUpperCase();
+        d.className = "av"; d.style.background = colours[i % colours.length];
+        d.textContent = n.charAt(0).toUpperCase();
         avs.appendChild(d);
       });
-      if ((inv.member_count || 0) > names.length) {
+      if (more > 0) {
         var m = document.createElement("div");
-        m.className = "av"; m.textContent = "+" + (inv.member_count - names.length);
+        m.className = "av more"; m.textContent = "+" + more;
         avs.appendChild(m);
       }
 
