@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0B0C">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacy and terms · ourtrip</title>
+<style>
+  @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_400Regular.ttf); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans_700Bold.ttf); font-weight: 700; font-display: swap; }
+  :root { --bg: #0B0B0C; --surface: #16161A; --line: #2A2A2E; --text: #FFFFFF; --muted: #9B9A96; --accent: #FF7556; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font-family: "Jakarta", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 640px; padding: max(24px, env(safe-area-inset-top)) 22px 64px; }
+  .brand { width: 92px; height: 24px; background: #fff; -webkit-mask: url(wordmark.png) left center / contain no-repeat; mask: url(wordmark.png) left center / contain no-repeat; }
+  h1 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin-top: 28px; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  nav { display: flex; gap: 8px; margin-top: 18px; }
+  nav a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  h2 { font-size: 24px; font-weight: 700; margin-top: 40px; padding-top: 8px; }
+  h3 { font-size: 17px; font-weight: 700; margin-top: 24px; }
+  p, li { font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.86); margin-top: 10px; }
+  ul { padding-left: 20px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 6px 18px 16px; margin-top: 18px; }
+  b { color: var(--text); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" role="img" aria-label="ourtrip"></div>
+  <h1>Privacy and terms</h1>
+  <p class="updated">Beta version · last updated 12 December 2026</p>
+  <nav><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
+
+  <div class="short">
+    <p><b>The short version.</b> ourtrip keeps what you put in it so you and your friends can plan a trip and keep its memories. Your trips are seen only by the people in them. No ads, no tracking, and we never sell your data. You can delete your account and everything in it from the app at any time.</p>
+  </div>
+
+  <h2 id="privacy">Privacy</h2>
+
+  <h3>What we keep</h3>
+  <ul>
+    <li><b>Your account:</b> your email address (to send you a sign-in code), your name, your @username and, if you add them, a profile photo, a cover photo, a short bio and where you're from.</li>
+    <li><b>Your trips:</b> names, destinations and dates, the people in them and their roles, the invite codes.</li>
+    <li><b>What you add to a trip:</b> places, the day-by-day plan, the budget and expenses (who paid, how it is split, instalments), bookings, documents and notes (with any PDF or photo you attach), and the photos and videos you add to the album.</li>
+    <li><b>Your travel map:</b> the places you mark as visited and the countries you add by hand.</li>
+    <li><b>Friends:</b> the friend requests you send and answer, your friends, the people you block and any report you make.</li>
+    <li><b>Saved cities:</b> the cities you save to Want to go.</li>
+    <li><b>Itineraries you share:</b> the days, places, notes and photos you choose to publish.</li>
+  </ul>
+
+  <h3>Photos, videos and location</h3>
+  <p>Before a photo or video leaves your phone, ourtrip makes it smaller and removes its hidden details, including where it was taken and which camera took it. The app only reads that location on your phone, to suggest which place of the trip the photo belongs to. ourtrip does not track where you are.</p>
+
+  <h3>Who sees what</h3>
+  <ul>
+    <li>A trip and everything in it is seen only by the people in that trip.</li>
+    <li>Photos, bookings and documents you set to <b>Only me</b> are seen only by you.</li>
+    <li>Your profile is seen by the people you pick in Settings › Privacy: <b>Friends</b> (your friends and anyone who has been on a trip with you) or <b>Everyone</b>. With <b>Only me</b>, others see just your name and photo, so they can still send you a friend request. Trips where you turn off "Show on my profile" stay off it.</li>
+    <li>Anyone on ourtrip can find you by your @username; people can find you by your name only if your profile isn't set to Only me. Someone you block can't find you, add you or open your profile.</li>
+    <li>When you share a past trip as an <b>itinerary</b>, its days, places, the notes you choose and up to 12 of your shared photos can be seen by everyone on ourtrip, with your name. Bookings, money, "Only me" photos and who went with you are never shared. You can delete it at any time.</li>
+    <li>An invite link shows the trip's name, destination, dates, cover and the first names of who is going, to whoever has the link, until it expires (30 days) or you make a new one.</li>
+  </ul>
+
+  <h3>Who helps us run ourtrip</h3>
+  <ul>
+    <li><b>Supabase</b> stores the data and files, on servers in the European Union (Ireland).</li>
+    <li><b>Apple</b> provides the maps and the place search; what you type in a search is sent to Apple Maps.</li>
+    <li><b>Wikipedia (Wikimedia Foundation)</b> provides photos and short texts about cities and places; only the name and location of the place are sent, never who you are.</li>
+    <li><b>Google (Gemini)</b> suggests places when you create a trip: only the city and the interests you pick are sent, never who you are.</li>
+    <li><b>Google Maps</b>: when you import a Google Maps list, the app reads that list from Google with the link you paste.</li>
+    <li><b>Google (Gmail)</b> sends the sign-in emails, so it sees your email address.</li>
+    <li><b>GitHub</b> hosts this page and the invite page.</li>
+  </ul>
+  <p>We don't use advertising or analytics services. If you agreed to share crash reports with developers on your iPhone, Apple sends us anonymous crash reports.</p>
+
+  <h3>Your choices</h3>
+  <ul>
+    <li>Change or remove anything you added, at any time, in the app.</li>
+    <li>Leave a trip: your "Only me" photos, bookings and expenses leave with you; what you shared stays with the group.</li>
+    <li><b>Delete your account</b> in Settings › Delete account. This deletes your profile, your photos and videos, your friends list, the itineraries you shared, and the trips where you are the only person. Trips with other people pass to the next person in them.</li>
+    <li>Under the GDPR you can ask us for a copy of your data or to correct it. Write to the contact address on ourtrip's App Store page.</li>
+  </ul>
+
+  <h3>Age</h3>
+  <p>ourtrip is for people aged 16 and over.</p>
+
+  <h2 id="terms">Terms</h2>
+
+  <h3>The beta</h3>
+  <p>ourtrip is in beta. Things will change, some may not work, and we may reset or remove features. Keep your own copy of important documents such as tickets and passports.</p>
+
+  <h3>Your content</h3>
+  <p>What you add stays yours. You allow ourtrip to store it and show it to the people you share it with, only to run the app.</p>
+
+  <h3>Be kind</h3>
+  <ul>
+    <li>Only add photos and documents you have the right to share.</li>
+    <li>Don't add anything illegal, hateful or meant to hurt someone, or private information about people who didn't agree to it.</li>
+    <li>Only share itineraries with photos and words you are happy for everyone on ourtrip to see.</li>
+    <li>Don't try to get into trips, accounts or data that aren't yours.</li>
+  </ul>
+  <p>You can report a person or an itinerary in the app. We may remove content or close accounts that break these rules; an itinerary reported by several people is hidden.</p>
+
+  <h3>No guarantees</h3>
+  <p>ourtrip is offered as is, without warranty. Check times, addresses and bookings with whoever sold them to you. As far as the law allows, we are not responsible for lost data or for plans that go wrong.</p>
+
+  <h3>Changes</h3>
+  <p>If these terms or the privacy policy change in an important way, we'll tell you in the app.</p>
+</main>
+</body>
+</html>
