@@ -60,6 +60,7 @@
 
   <h3>Photos, videos and location</h3>
   <p>Before a photo or video leaves your phone, ourtrip makes it smaller and removes its hidden details, including where it was taken and which camera took it. The app only reads that location on your phone, to suggest which place of the trip the photo belongs to. When you save a trip that already happened, the app can also look up the places where your photos were taken: only the spot (not the photo, and never who you are) is sent to Apple Maps to find its name. ourtrip does not track where you are.</p>
+  <p>If you allow it, the globe at the top of Explore shows where you are: the app asks for your approximate location only while you use it, rounds it to about 10 km, and it never leaves your phone. Without it, the globe shows your country.</p>
   <p>So the same photo can't go into an album twice, ourtrip keeps a short fingerprint of each photo (a code made from the file, not the picture itself). Your phone also remembers which photos from your library you already added to each trip, so they show as picked next time; that list stays on your phone and is deleted with your account.</p>
 
   <h3>Who sees what</h3>
@@ -86,7 +87,7 @@
     <li><b>OpenStreetMap (Nominatim)</b> provides the outline of a city on its page in your profile; only the city's name and country are sent, never who you are, and the outline is kept on your phone.</li>
     <li><b>Google (Gemini)</b> suggests places and facts about a city when you create a trip: only the city and the interests you pick are sent, never who you are.</li>
     <li><b>MET Norway (the Norwegian Meteorological Institute)</b> provides the weather forecast of your trip's days. The app asks our own server, which sends MET Norway only the trip's location rounded to about 10 km, never who you are; the forecast is kept on our server for a few hours and shared by everyone asking about the same area.</li>
-    <li><b>OpenHolidays API</b> provides the public holidays on your trip's dates and the next long weekend in your country. Our server asks it only for a country code and a year, never who you are or where you are, and keeps the holidays in our database.</li>
+    <li><b>OpenHolidays API</b> provides the public holidays on your trip's dates. Our server asks it only for a country code and a year, never who you are or where you are, and keeps the holidays in our database.</li>
     <li><b>Frankfurter</b> provides today's exchange rates (from central banks), so city prices can show in your currency; only the currency code is sent, never who you are.</li>
     <li><b>The App Store</b>: when you tap "Get the app" on a city page, the App Store opens a search for that app's name.</li>
     <li><b>Google Maps</b>: when you import a Google Maps list, the app reads that list from Google with the link you paste.</li>
